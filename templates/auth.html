@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ 'Create an account' if mode == 'register' else 'Sign in' }} | SmartStudy AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head><body class="auth-page"><main class="auth-layout"><section class="auth-intro">
+<div class="brand auth-brand"><span class="logo">S<span>✦</span></span><div>SmartStudy <b>AI</b><small>STUDENT WORKSPACE</small></div></div>
+<h1>Make your notes work for you.</h1><p>Organise study material, find relevant answers, and revise with quizzes and flashcards.</p>
+<div class="auth-feature"><span>▤</span> Keep documents in your personal workspace</div>
+<div class="auth-feature"><span>✓</span> Track quiz results and revision progress</div>
+</section><section class="card auth-card">
+<h2>{{ 'Create your student account' if mode == 'register' else 'Welcome back' }}</h2>
+<p>{{ 'Start studying with your own workspace.' if mode == 'register' else 'Sign in to continue your studies.' }}</p>
+{% if error %}<div class="auth-error" role="alert">{{ error }}</div>{% endif %}
+<form method="post">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+{% if mode == 'register' %}<div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="40" value="{{ name }}" placeholder="Your name"></div>{% endif %}
+<div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" value="{{ email }}" placeholder="you@example.com"></div>
+<div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" required maxlength="128" {% if mode == 'register' %}minlength="8"{% endif %} placeholder="{{ 'At least 8 characters' if mode == 'register' else 'Enter your password' }}"></div>
+{% if mode == 'register' %}<div class="field"><label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" required maxlength="128" minlength="8"></div>{% endif %}
+<button class="primary auth-submit">{{ 'Create account' if mode == 'register' else 'Sign in' }}</button>
+</form>
+<div class="auth-switch">{% if mode == 'register' %}Already registered? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New to SmartStudy? <a href="{{ url_for('register') }}">Create account</a>{% endif %}</div>
+<p class="auth-note">Local capstone prototype. Account and extracted notes are stored on this computer.</p>
+</section></main></body></html>
